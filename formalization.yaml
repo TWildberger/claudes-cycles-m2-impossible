@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Impossibility of Hamiltonian Arc Decomposition of the Binary 3-Cube Digraph (Claude's Cycles m = 2)
+  description: >-
+    An unconditional, sorry-free, native_decide-free Lean 4 formalization of Aubert and Schneider's
+    impossibility theorem for m = 2 in Donald E. Knuth's "Claude's Cycles" (2026), proving theorem
+    ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2 from google-deepmind/formal-conjectures
+    (FormalConjectures/Paper/ClaudesCycles.lean) — the sole remaining unformalized theorem in that file.
+    Shows that the 24 directed arcs of the binary 3-cube digraph on (ZMod 2)^3 cannot be decomposed into
+    three edge-disjoint directed Hamiltonian 8-cycles via non-backtracking 7-bit cycle encoding and
+    four-vertex face obstruction on {v | v 0 = 0}.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C20
+  - 05C45
+  - 05C70
+  - 68V20
+sources:
+- title: 'Graphes orientes indecomposables en circuits hamiltoniens'
+  authors:
+  - Jacques Aubert
+  - Bernadette Schneider
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1016/0095-8956(82)90059-4
+  location: Journal of Combinatorial Theory, Series B 32 (1982), 347-349
+  note: Proves that the directed binary 3-cube on (ZMod 2)^3 has no decomposition into three directed
+    Hamiltonian cycles.
+- title: 'Claude''s Cycles'
+  authors:
+  - Donald E. Knuth
+  type: paper
+  relationship: formalizes
+  id: https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf
+  location: Section 1 (case m = 2)
+  note: Records the m = 2 impossibility boundary alongside the odd m >= 3 and even m >= 4 Hamiltonian
+    arc decompositions of (ZMod m)^3.
+- title: 'Formal Conjectures: FormalConjectures/Paper/ClaudesCycles.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/ClaudesCycles.lean
+  note: Exact problem statement matching Vertex, bumpAt, cubeAdj, IsDirectedHamiltonianCycle,
+    HasHamiltonianArcDecomposition, and ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2 verbatim.
+status:
+  scope: Complete unconditional proof of ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2
+    with exact stock-Mathlib statement alignment, zero sorrys, zero custom axioms, and zero native_decide
+    compiler-trust axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 4.6
+    framework: Google Antigravity
+    tool_setup: Zero-collision FormalConjectures audit, non-backtracking 8-cycle classification on (ZMod 2)^3,
+      Lean 4.36.0 kernel verification without native_decide, and compile-time axiom/prefix audit.
+fidelity:
+  divergences: []
+review:
+  status: Author-reviewed and verified against Lean 4.36.0.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: ClaudesCycles
+  statements:
+  - source: J. Aubert & B. Schneider, J. Combin. Theory Ser. B 32 (1982), 347-349; D. E. Knuth, Claude's Cycles (2026)
+    lean: ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2
+    module: Solution
+    status: proved
+    note: Verbatim definitions and theorem signature matching FormalConjectures/Paper/ClaudesCycles.lean.
+acknowledgements: Mathlib, Lean 4, Google DeepMind Formal Conjectures, Donald E. Knuth, Jacques Aubert,
+  and Bernadette Schneider.
